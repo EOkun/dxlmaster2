@@ -116,7 +116,9 @@ void DynamixelInterfaceImpl<T>::endTransaction()
 template <class T>
 void DynamixelInterfaceImpl<T>::sendPacket(const DynamixelPacket &aPacket)
 {
+#ifndef ARDUINO_AR_MIKDUINO_64MB
     mStream->flush();
+#endif
     writeMode();
     // empty receive buffer, in case of a error in previous transaction
     while (mStream->available())
@@ -162,7 +164,9 @@ void DynamixelInterfaceImpl<T>::sendPacket(const DynamixelPacket &aPacket)
 template<class T>
 void DynamixelInterfaceImpl<T>::sendPacket2(DynamixelPacket2 &aPacket)
 {
+#ifndef ARDUINO_AR_MIKDUINO_64MB
 	mStream->flush();
+#endif
 	writeMode();
 
 	// empty receive buffer, in case of a error in previous transaction

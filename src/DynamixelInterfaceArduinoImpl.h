@@ -48,6 +48,13 @@
 # 	ifndef DXL_DIR_RXD_PIN
 # 		define DXL_DIR_RXD_PIN 28
 # 	endif
+# elif defined (ARDUINO_AR_MIKDUINO_64MB)
+#	ifndef DXL_DIR_TXD_PIN
+# 		define DXL_DIR_TXD_PIN 25
+# 	endif
+# 	ifndef DXL_DIR_RXD_PIN
+# 		define DXL_DIR_RXD_PIN 25
+# 	endif
 # endif
 
 /*
@@ -71,6 +78,10 @@
 # 		define DXL_SERIAL_PORT Serial
 # 	endif
 # elif defined (__OPENCM904__)
+#	ifndef DXL_SERIAL_PORT
+# 		define DXL_SERIAL_PORT Serial1
+# 	endif
+# elif defined (ARDUINO_AR_MIKDUINO_64MB)
 #	ifndef DXL_SERIAL_PORT
 # 		define DXL_SERIAL_PORT Serial1
 # 	endif
